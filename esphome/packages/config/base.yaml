@@ -14,6 +14,8 @@ logger:
 
 captive_portal:
 
+debug:
+
 i2c:
   scan: true
 
@@ -56,6 +58,7 @@ text_sensor:
   - platform: wifi_info
     ip_address:
       name: "IP Address"
+      entity_category: diagnostic
     mac_address:
       name: "MAC Address"
-    entity_category: diagnostic
+      entity_category: diagnostic

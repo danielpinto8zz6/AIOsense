@@ -30,7 +30,6 @@ wifi:
   # Enable fallback hotspot in case Wi-Fi connection fails
   ap:
     ssid: "XIAO-C6-Fallback-Hotspot"
-    password: ""
 
 captive_portal:
 
@@ -61,7 +60,6 @@ uart:
 # =========================================================================
 ld2410:
   uart_id: uart_radar
-  pin_out: GPIO19  # D8 (Radar OUT pin 3)
 
 # =========================================================================
 # Binary Sensors (PIR Motion & Radar Presence)
@@ -74,6 +72,12 @@ binary_sensor:
       mode: INPUT_PULLDOWN
     name: "PIR Motion"
     device_class: motion
+
+  # HLK-LD2410C Hardware OUT pin (D8 / GPIO19)
+  - platform: gpio
+    pin: GPIO19
+    name: "mmWave Hardware Presence"
+    device_class: occupancy
 
   # HLK-LD2410C Target & Moving/Still Presence
   - platform: ld2410
