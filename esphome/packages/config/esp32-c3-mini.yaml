@@ -10,12 +10,6 @@ substitutions:
   uart_rx_pin: GPIO20
   uart_tx_pin: GPIO21
 
-esphome:
-  platformio_options:
-    board_build.extra_flags:
-      - "-DARDUINO_USB_CDC_ON_BOOT=0"
-    board_build.flash_mode: dio
-
 esp32:
   board: lolin_c3_mini
   variant: ESP32C3
@@ -24,7 +18,9 @@ wifi:
   output_power: 8.5dBm
 
 i2c:
-  sda: GPIO8
+  sda:
+    number: GPIO8
+    ignore_strapping_warning: true
   scl: GPIO10
   frequency: 400kHz
 
