@@ -50,12 +50,18 @@ sensor:
       id: sht40_temperature
       name: "Temperature"
       filters:
+        - or:
+            - delta: 0.1
+            - heartbeat: 300s
         - offset: ${temperature_offset}
         - lambda: "return x + id(temperature_offset_ui).state;"
     humidity:
       id: sht40_humidity
       name: "Humidity"
       filters:
+        - or:
+            - delta: 0.5
+            - heartbeat: 300s
         - offset: ${humidity_offset}
         - lambda: "return x + id(humidity_offset_ui).state;"
 
