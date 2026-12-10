@@ -1,0 +1,144 @@
+substitutions:
+  name: "entrance-aiosense"
+  friendly_name: "Entrance AIOsense"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  comment: "AIOsense Custom Multisensor (XIAO ESP32-C6 + HLK-LD2410C + SHT40 + BH1750 + AM312 PIR)"
+
+esp32:
+  board: esp32-c6-devkitm-1
+  variant: esp32c6
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+  level: INFO
+
+# Enable Home Assistant API & OTA
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot in case Wi-Fi connection fails
+  ap:
+    ssid: "XIAO-C6-Fallback-Hotspot"
+    password: ""
+
+captive_portal:
+
+# =========================================================================
+# I2C Bus Configuration (D4: GPIO22, D5: GPIO23)
+# =========================================================================
+i2c:
+  sda: GPIO22
+  scl: GPIO23
+  scan: true
+  frequency: 400kHz
+
+# =========================================================================
+# Hardware UART for HLK-LD2410C 24GHz mmWave Sensor
+# Connected via D6 (GPIO16 TX) and D7 (GPIO17 RX)
+# =========================================================================
+uart:
+  - id: uart_radar
+    tx_pin: GPIO16  # D6 (MCU TX -> Radar RX pin 5)
+    rx_pin: GPIO17  # D7 (MCU RX <- Radar TX pin 4)
+    baud_rate: 256000
+    parity: NONE
+    stop_bits: 1
+
+# =========================================================================
+# mmWave Radar Component (Native LD2410 protocol)
+# Hardware presence output connected to D8 (GPIO19)
+# =========================================================================
+ld2410:
+  uart_id: uart_radar
+  pin_out: GPIO19  # D8 (Radar OUT pin 3)
+
+# =========================================================================
+# Binary Sensors (PIR Motion & Radar Presence)
+# =========================================================================
+binary_sensor:
+  # AM312 Digital PIR (D0 / GPIO0)
+  - platform: gpio
+    pin:
+      number: GPIO0
+      mode: INPUT_PULLDOWN
+    name: "PIR Motion"
+    device_class: motion
+
+  # HLK-LD2410C Target & Moving/Still Presence
+  - platform: ld2410
+    has_target:
+      name: "mmWave Presence"
+    has_moving_target:
+      name: "mmWave Moving Target"
+    has_still_target:
+      name: "mmWave Still Target"
+
+# =========================================================================
+# Environmental & Light Sensors
+# =========================================================================
+sensor:
+  # SHT40 Temperature & Humidity
+  - platform: sht4x
+    temperature:
+      name: "Temperature"
+      id: sht40_temp
+      accuracy_decimals: 1
+    humidity:
+      name: "Humidity"
+      id: sht40_humidity
+      accuracy_decimals: 1
+    address: 0x44
+    update_interval: 15s
+
+  # BH1750 Ambient Illuminance
+  - platform: bh1750
+    name: "Illuminance"
+    id: bh1750_lux
+    address: 0x23
+    update_interval: 15s
+
+  # HLK-LD2410C Distance and Energy Reporting
+  - platform: ld2410
+    moving_distance:
+      name: "Moving Target Distance"
+    still_distance:
+      name: "Still Target Distance"
+    moving_energy:
+      name: "Moving Target Energy"
+    still_energy:
+      name: "Still Target Energy"
+    detection_distance:
+      name: "Detection Distance"
+
+# Radar Sensitivity & Gate Configuration Controls
+number:
+  - platform: ld2410
+    timeout:
+      name: "Radar Presence Timeout"
+    max_move_distance_gate:
+      name: "Max Moving Distance Gate"
+    max_still_distance_gate:
+      name: "Max Still Distance Gate"
+
+# =========================================================================
+# Optional Status RGB LED (WS2812B / NeoPixel on D10 / GPIO18)
+# Header J_RGB: Pin 1 (5V), Pin 2 (RGB_DATA / GPIO18), Pin 3 (GND)
+# =========================================================================
+# light:
+#   - platform: esp32_rmt_led_strip
+#     rgb_order: GRB
+#     pin: GPIO18
+#     num_leds: 1
+#     chipset: ws2812
+#     name: "Status RGB LED"

@@ -22,6 +22,10 @@ wifi:
   ap:
     ssid: "${name}"
 
+time:
+  - platform: sntp
+    id: sntp_time
+
 button:
   - platform: restart
     name: "Restart"
@@ -38,3 +42,20 @@ binary_sensor:
 sensor:
   - platform: wifi_signal
     name: "Wifi Signal"
+
+  - platform: uptime
+    name: "Uptime"
+    entity_category: diagnostic
+
+  - platform: debug
+    free:
+      name: "Free Heap"
+      entity_category: diagnostic
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: "IP Address"
+    mac_address:
+      name: "MAC Address"
+    entity_category: diagnostic

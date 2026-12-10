@@ -165,7 +165,7 @@ select:
     distance_resolution:
       name: "mmWave Distance Resolution"
     baud_rate:
-      name: "mmWave Baud Tate"
+      name: "mmWave Baud Rate"
     light_function:
       name: "mmWave Light Function"
     out_pin_level:

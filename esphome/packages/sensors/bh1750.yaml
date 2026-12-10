@@ -1,6 +1,7 @@
 # https://esphome.io/components/sensor/bh1750.html
 
 substitutions:
+  bh1750_address: "0x23"
   bh1750_update_interval: "5s"
   illuminance_offset: "0"
 
@@ -26,8 +27,11 @@ sensor:
   - platform: bh1750
     id: illuminance_sensor
     name: "Illuminance"
-    address: 0x23
+    address: ${bh1750_address}
     update_interval: "${bh1750_update_interval}"
     filters:
       - offset: ${illuminance_offset}
       - lambda: "return x + id(illuminance_offset_ui).state;"
+      - or:
+          - delta: 2.0
+          - heartbeat: 60s
