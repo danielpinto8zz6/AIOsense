@@ -80,7 +80,8 @@ binary_sensor:
 sensor:
   - platform: ld2410
     light:
-      name: light
+      name: "mmWave Light"
+      disabled_by_default: true
     moving_distance:
       name: "mmWave Moving Distance"
       filters:
@@ -104,48 +105,102 @@ sensor:
     g0:
       move_energy:
         name: "mmWave g0 move energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
       still_energy:
         name: "mmWave g0 still energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
     g1:
       move_energy:
         name: "mmWave g1 move energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
       still_energy:
         name: "mmWave g1 still energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
     g2:
       move_energy:
         name: "mmWave g2 move energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
       still_energy:
         name: "mmWave g2 still energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
     g3:
       move_energy:
         name: "mmWave g3 move energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
       still_energy:
         name: "mmWave g3 still energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
     g4:
       move_energy:
         name: "mmWave g4 move energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
       still_energy:
         name: "mmWave g4 still energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
     g5:
       move_energy:
         name: "mmWave g5 move energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
       still_energy:
         name: "mmWave g5 still energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
     g6:
       move_energy:
         name: "mmWave g6 move energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
       still_energy:
         name: "mmWave g6 still energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
     g7:
       move_energy:
         name: "mmWave g7 move energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
       still_energy:
         name: "mmWave g7 still energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
     g8:
       move_energy:
         name: "mmWave g8 move energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
       still_energy:
         name: "mmWave g8 still energy"
+        entity_category: diagnostic
+        filters:
+          - throttle: 2s
 
 switch:
   - platform: ld2410
