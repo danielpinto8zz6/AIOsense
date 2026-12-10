@@ -8,7 +8,6 @@ uart:
   stop_bits: 1
 
 ld2410:
-  throttle: 2s
 
 number:
   - platform: ld2410
@@ -84,14 +83,24 @@ sensor:
       name: light
     moving_distance:
       name: "mmWave Moving Distance"
+      filters:
+        - throttle: 2s
     still_distance:
       name: "mmWave Still Distance"
+      filters:
+        - throttle: 2s
     moving_energy:
       name: "mmWave Move Energy"
+      filters:
+        - throttle: 2s
     still_energy:
       name: "mmWave Still Energy"
+      filters:
+        - throttle: 2s
     detection_distance:
       name: "mmWave Detection Distance"
+      filters:
+        - throttle: 2s
     g0:
       move_energy:
         name: "mmWave g0 move energy"
